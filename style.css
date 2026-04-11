@@ -1,1 +1,91 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Crucial: padding won't break your widths */
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+:root {
+  --bg-main: #f8f9fb;     
+  --bg-card: #ffffff;      
+  --bg-display: #1a1c23;  
+  --accent-blue: #3461d1; 
+  --btn-gray: #f0f2f5;  
+  --text-dark: #1a1c23;
+  --text-light: #ffffff;
+  --radius-xl: 32px;
+  --radius-lg: 20px;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
 
+body {
+  background-color: var(--bg-main);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calc-container {
+  background-color: var(--bg-card);
+  width: 320px;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+
+.display {
+  background-color: var(--bg-display);
+  height: 120px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  padding: 20px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  color: var(--text-light);
+  overflow: hidden;
+}
+
+#display-value {
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: -1px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  height: 64px;
+  border-radius: 16px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: var(--btn-gray);
+  color: var(--text-dark);
+  transition: all 0.2s ease;
+}
+
+.btn-blue {
+  background-color: var(--accent-blue);
+  color: var(--text-light);
+}
+
+.btn-gray {
+  background-color: #e2e8f5;
+}
+
+/* Interactive States */
+.btn:active {
+  transform: scale(0.9);
+  filter: brightness(0.95);
+}
+
+/* Layout Helper */
+.span-two {
+  grid-column: span 2;
+}
